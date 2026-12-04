@@ -1,3 +1,4 @@
+{ mattpocock-skills }:
 { config, lib, pkgs, ... }:
 
 let
@@ -10,6 +11,7 @@ let
     [ "${config.home.homeDirectory}/.omp/agent/shared-config.yml" ]
     ++ lib.optional (ompCfg.overrides != { }) "${config.home.homeDirectory}/.omp/agent/machine-config.yml";
   overlayPaths = lib.concatStringsSep ":" configFiles;
+  engineeringSkills = "${mattpocock-skills}/skills/engineering";
 in
 {
   options.satanworker.omp = {
@@ -66,6 +68,13 @@ in
           set -gx PI_FORCE_IMAGE_PROTOCOL kitty
         end
       '';
+    })
+
+    (lib.mkIf ompCfg.enable {
+      # Every skill dir in mattpocock/skills/skills/engineering, pinned by flake.lock.
+      home.file = lib.mapAttrs' (name: _: lib.nameValuePair ".omp/agent/skills/${name}" {
+        source = "${engineeringSkills}/${name}";
+      }) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir engineeringSkills));
     })
 
     (lib.mkIf claudeCfg.enable {
