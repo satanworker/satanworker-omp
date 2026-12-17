@@ -71,10 +71,13 @@ in
     })
 
     (lib.mkIf ompCfg.enable {
-      # Every skill dir in mattpocock/skills/skills/engineering, pinned by flake.lock.
+      # Every skill dir in mattpocock/skills/skills/engineering, pinned by flake.lock,
+      # plus grilling from productivity: grill-with-docs runs it.
       home.file = lib.mapAttrs' (name: _: lib.nameValuePair ".omp/agent/skills/${name}" {
         source = "${engineeringSkills}/${name}";
-      }) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir engineeringSkills));
+      }) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir engineeringSkills)) // {
+        ".omp/agent/skills/grilling".source = "${mattpocock-skills}/skills/productivity/grilling";
+      };
     })
 
     (lib.mkIf claudeCfg.enable {
