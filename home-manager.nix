@@ -30,6 +30,15 @@ in
         null to drop it on one machine; add entries for machine-only tools.
       '';
     };
+
+    dav = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      description = ''
+        ~/.config/dav.json for the `dav` CLI (skills/caldav): url, user, home,
+        password_command. Defaults suit a Mac on the tailnet with the `omp`
+        password in the login keychain; override single keys per machine.
+      '';
+    };
   };
 
   options.satanworker.claude = {
@@ -52,7 +61,15 @@ in
           tailwindcss-language-server
           vscode-langservers-extracted;
         schema-diagram = pkgs.callPackage ./tools/schema-diagram { };
+        dav = pkgs.callPackage ./tools/dav { };
       };
+      satanworker.omp.dav = lib.mapAttrs (_: lib.mkDefault) {
+        url = "https://dav.tail0bf53b.ts.net/";
+        user = "omp";
+        home = "dima";
+        password_command = "security find-generic-password -s dav.tail0bf53b.ts.net -a omp -w";
+      };
+      xdg.configFile."dav.json".text = builtins.toJSON ompCfg.dav;
       home.packages = lib.filter (p: p != null) (lib.attrValues ompCfg.packages);
       home.sessionVariables.PI_CONFIG_FILES = overlayPaths;
       home.file.".omp/agent/shared-config.yml".source = ./config.yml;
@@ -61,6 +78,7 @@ in
       home.file.".omp/agent/AGENTS.md".source = ./AGENTS.md;
       home.file.".omp/agent/extensions/x-search.ts".source = ./extensions/x-search.ts;
       home.file.".omp/agent/skills/schema-diagram/SKILL.md".source = ./skills/schema-diagram/SKILL.md;
+      home.file.".omp/agent/skills/caldav/SKILL.md".source = ./skills/caldav/SKILL.md;
       xdg.configFile."fish/conf.d/10-satanworker-omp.fish".text = ''
         set -gx PI_CONFIG_FILES ${lib.escapeShellArg overlayPaths}
         # OMP turns images off when HERDR_ENV=1; herdr passes Kitty graphics through.
