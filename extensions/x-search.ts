@@ -13,7 +13,8 @@ function oauthAccess(): string | undefined {
 		const db = new Database(DB, { readonly: true });
 		const row = db
 			.prepare(
-				"SELECT data FROM auth_credentials WHERE provider = 'xai-oauth' AND credential_type = 'oauth' LIMIT 1",
+				// Newest login first: an older account left behind (e.g. one out of credits) must not win.
+				"SELECT data FROM auth_credentials WHERE provider = 'xai-oauth' AND credential_type = 'oauth' AND disabled_cause IS NULL ORDER BY id DESC LIMIT 1",
 			)
 			.get();
 		db.close();
