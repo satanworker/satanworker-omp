@@ -6,3 +6,4 @@
 - To roll out: commit and push `satanworker-omp`, then `nix flake update satanworker-omp` in both `satanworker` and `home-satan`, and rebuild (`darwin-rebuild switch --flake .` on the Mac; `make switch` in `home-satan`).
 
 - Research: every model (Grok, Opus, GLM, Sonnet) uses `web_search` (Exa) **and** `x_search` (xAI). Do not treat X search as Grok-only. Never `web_search site:x.com`.
+- Search: when you can describe what code or a doc does but not what it is called, run `semantic_search` first (where the tool exists; `scope: code` or `docs`) instead of guessing `grep` patterns. Known names and strings: `grep`.
