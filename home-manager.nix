@@ -62,6 +62,8 @@ in
           vscode-langservers-extracted;
         schema-diagram = pkgs.callPackage ./tools/schema-diagram { };
         dav = pkgs.callPackage ./tools/dav { };
+        # Engine behind the semantic_search tool (extensions/semantic-search.ts).
+        colgrep = pkgs.callPackage ./tools/colgrep { };
       };
       satanworker.omp.dav = lib.mapAttrs (_: lib.mkDefault) {
         url = "https://dav.tail0bf53b.ts.net/";
@@ -77,6 +79,11 @@ in
       home.file.".omp/agent/agents/grok-research.md".source = ./agents/grok-research.md;
       home.file.".omp/agent/AGENTS.md".source = ./AGENTS.md;
       home.file.".omp/agent/extensions/x-search.ts".source = ./extensions/x-search.ts;
+      # force: the Mac's activation script used to leave its own symlink here.
+      home.file.".omp/agent/extensions/semantic-search.ts" = {
+        source = ./extensions/semantic-search.ts;
+        force = true;
+      };
       home.file.".omp/agent/skills/schema-diagram/SKILL.md".source = ./skills/schema-diagram/SKILL.md;
       home.file.".omp/agent/skills/caldav/SKILL.md".source = ./skills/caldav/SKILL.md;
       xdg.configFile."fish/conf.d/10-satanworker-omp.fish".text = ''
