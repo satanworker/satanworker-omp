@@ -2,15 +2,15 @@ modelRoles:
   # gpt: openai-codex/gpt-6.1-sol
   grok: xai-oauth/grok-4.6
   glm: deepinfra/zai-org/GLM-5.3-Flash:high
-  # astra: openai-codex/gpt-6-astra
-  opus: anthropic/claude-opus-5-5
+  astra: openai-codex/gpt-6.3-astra
+  opus: anthropic/claude-opus-5-6
   fable: anthropic/claude-fable-5-2
   # default: openai-codex/gpt-6.1-sol:high
   # smol: openai-codex/gpt-6-luna
   # slow: openai-codex/gpt-5.5
-  default: anthropic/claude-opus-5-5:high
+  default: anthropic/claude-opus-5-6:high
   smol: anthropic/claude-sonnet-5-5
-  slow: anthropic/claude-opus-5-5
+  slow: anthropic/claude-opus-5-6
   web: web/exa
 web_search:
   enabled: true
@@ -37,7 +37,7 @@ cycleOrder:
   # - gpt
   - grok
   - glm
-  # - astra
+  - astra
   - opus
   - fable
 disabledProviders:
