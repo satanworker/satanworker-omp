@@ -22,6 +22,10 @@ let
       target = "aarch64-unknown-linux-gnu";
       hash = "sha256-kMy0EyyjTFICyj2XieciRG3+2Fs75iRzIe5V4akJ80s=";
     };
+    x86_64-linux = {
+      target = "x86_64-unknown-linux-gnu";
+      hash = "sha256-Uy4dpzn2tdSJza79IMWRj6G7D/n0VsiQmOtJpjea4gU=";
+    };
   };
   source = sources.${stdenv.hostPlatform.system};
   inherit (stdenv.hostPlatform) isLinux;
